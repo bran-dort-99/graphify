@@ -1,0 +1,65 @@
+{
+  "meta": { "title": "Relay — internal overview", "notAffiliatedWith": ["Microsoft"], "autoDemo": false },
+  "brand": { "productName": "Relay", "accent": "#5b5fe8", "accent2": "#e0559b", "tint": "#d8dbf1" },
+  "slides": [
+    { "id": "cover", "layout": "title", "icon": "send", "kicker": "Internal enablement", "title": "Meet **Relay**, your always-on teammate",
+      "sub": "Hover anything on these slides — it moves.", "notes": "Welcome. Every element reacts to hover; press H to trigger the next one from a clicker." },
+
+    { "id": "why", "layout": "statement", "kicker": "Why now", "lines": ["Work keeps moving.", "Decisions pile up.", "**Relay** keeps watch."] },
+
+    { "id": "pillars", "layout": "cards", "kicker": "What it does", "title": "Three jobs, done quietly in the background",
+      "cards": [
+        { "icon": "workflow", "title": "Automations", "text": "Briefings, monitoring and follow-ups that run on a schedule.", "detail": "Morning briefing · Chat monitoring · Inbox monitoring" },
+        { "icon": "brain", "title": "Memory", "text": "Remembers your priorities, people and preferences.", "detail": "You can read, edit or clear everything it remembers." },
+        { "icon": "shield-check", "title": "Approvals", "text": "Asks before it sends, books or shares on your behalf.", "detail": "Every action is logged with who approved it." },
+        { "icon": "clock", "title": "Time back", "stat": { "value": 6.5, "decimals": 1, "suffix": " hrs" }, "text": "returned per person, per week*", "detail": "*Illustrative figure for this demo." }
+      ] },
+
+    { "id": "chat", "layout": "split", "kicker": "In practice", "title": "Ask once. It keeps going.",
+      "bullets": [
+        { "icon": "message-square", "title": "Plain language", "text": "No setup screens. Just say what you need watched." },
+        { "icon": "bell-ring", "title": "Proactive", "text": "Flags what needs your call, with a suggested reply." },
+        { "icon": "history", "title": "Accountable", "text": "Shows what it did and why, every time." }
+      ],
+      "visual": { "width": 880, "scene": { "type": "chat", "duration": 6.5,
+        "camera": [ { "t": 0, "zoom": 1.9, "y": 380 }, { "t": 6.5, "zoom": 1.75, "y": 430 } ],
+        "data": { "width": 900, "top": 190, "messages": [
+          { "from": "user", "text": "Hey Relay, watch my inbox for decisions waiting on me.", "at": 0.3 },
+          { "from": "agent", "text": "On it. I'll flag anything that needs your call, with a one-line summary and a suggested reply.", "at": 1.4, "think": 1.6, "stream": 1.6 } ] } } } },
+
+    { "id": "setup", "layout": "scene", "kicker": "Setup", "title": "Configured in under a minute",
+      "scene": { "type": "ui", "duration": 7, "bg": "tint",
+        "camera": [ { "t": 0, "focus": "profile", "zoom": 1.9, "ry": -5 }, { "t": 1.2, "focus": "profile", "zoom": 1.9, "ry": -5 }, { "t": 3.2, "focus": "personality", "zoom": 1.5, "ry": 0, "ease": "inOutQuint" }, { "t": 7, "focus": "integrations", "zoom": 1.4 } ],
+        "data": { "window": { "chrome": "card", "width": 1100, "height": 760, "padding": "56px 64px", "gap": 18 },
+          "children": [
+            { "type": "profile", "id": "profile", "title": "Relay", "avatar": { "colors": ["#ff7a59", "#b14bf4"] }, "button": { "label": "Create", "enableAt": 5.2 } },
+            { "type": "spacer", "h": 16 },
+            { "type": "row", "icon": "brain", "label": "Model", "value": "Auto", "at": 0.9 },
+            { "type": "row", "id": "personality", "icon": "smile", "label": "Personality", "value": "Chief of staff", "at": 1.9 },
+            { "type": "row", "id": "integrations", "icon": "plug", "label": "Integrations", "valueIcons": ["mail", "calendar", "message-square", "folder"], "at": 3.0 },
+            { "type": "row", "icon": "shield-check", "label": "Approvals", "value": "Ask before sending", "at": 4.0 } ],
+          "cursor": [ { "t": 4.6, "x": 1300, "y": 800, "fadeIn": 0.3 }, { "t": 5.9, "to": "profile", "ox": 420, "oy": 8, "move": 1.0 }, { "t": 6.2, "to": "profile", "ox": 420, "oy": 8, "click": true } ] } } },
+
+    { "id": "rollout", "layout": "timeline", "kicker": "Rollout", "title": "From pilot to everyone in four steps",
+      "steps": [
+        { "icon": "flask-conical", "title": "Pilot", "text": "20 volunteers, two weeks, one team channel." },
+        { "icon": "users", "title": "Champions", "text": "One trained champion per department." },
+        { "icon": "graduation-cap", "title": "Training", "text": "45-minute hands-on session with this deck." },
+        { "icon": "rocket", "title": "Everyone", "text": "Enabled by default, approvals on." } ] },
+
+    { "id": "adoption", "layout": "chart", "kicker": "Pilot results", "title": "Weekly active users during the pilot*",
+      "unit": "%", "highlight": 4, "footnote": "*Illustrative data for this demo.",
+      "bars": [ { "label": "Week 1", "value": 22 }, { "label": "Week 2", "value": 38 }, { "label": "Week 3", "value": 51 }, { "label": "Week 4", "value": 63 }, { "label": "Week 5", "value": 78 } ] },
+
+    { "id": "numbers", "layout": "stats", "kicker": "At a glance", "title": "What the pilot group reported*", "footnote": "*Illustrative figures for this demo.",
+      "stats": [ { "icon": "clock", "value": 6.5, "decimals": 1, "suffix": "h", "label": "saved per person each week" },
+                 { "icon": "mail-check", "value": 82, "suffix": "%", "label": "of flagged decisions answered same day" },
+                 { "icon": "smile", "value": 4.6, "decimals": 1, "suffix": "/5", "label": "average satisfaction" } ] },
+
+    { "id": "integrations", "layout": "logos", "kicker": "Works where you work", "title": "Connects to the tools you already use",
+      "logos": [ { "logo": "logo:slack", "label": "Slack" }, { "logo": "logo:notion", "label": "Notion" }, { "logo": "logo:figma", "label": "Figma" }, { "logo": "logo:jira", "label": "Jira" },
+                 { "logo": "logo:github", "label": "GitHub" }, { "logo": "logo:zoom", "label": "Zoom" }, { "logo": "logo:teams", "label": "Microsoft Teams" }, { "logo": "logo:outlook", "label": "Outlook" } ] },
+
+    { "id": "end", "layout": "end", "icon": "send", "title": "Try **Relay** today", "sub": "Available in preview for the pilot group", "cta": "Open the pilot channel" }
+  ]
+}

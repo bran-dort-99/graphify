@@ -1,0 +1,107 @@
+{
+  "note": "Logos are trademarks of their owners. Used unmodified, for internal educational purposes only.",
+  "logos": [
+    {
+      "id": "figma",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/figma.svg",
+      "sha256": "fd9a203fbb40cd72",
+      "source": "Iconify logos set (gilbarbara/logos) · figma",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    },
+    {
+      "id": "github",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/github.svg",
+      "sha256": "c25fe198ee965048",
+      "source": "Iconify logos set (gilbarbara/logos) · github-icon",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    },
+    {
+      "id": "jira",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/jira.svg",
+      "sha256": "f97fabb642f756e2",
+      "source": "Iconify logos set (gilbarbara/logos) · jira",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    },
+    {
+      "id": "notion",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/notion.svg",
+      "sha256": "4595fc9e0a049509",
+      "source": "Iconify logos set (gilbarbara/logos) · notion-icon",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    },
+    {
+      "id": "slack",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/slack.svg",
+      "sha256": "b35d0faf5b8b1c40",
+      "source": "Iconify logos set (gilbarbara/logos) · slack-icon",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    },
+    {
+      "id": "zoom",
+      "owner": null,
+      "protected": false,
+      "file": "assets/logos/zoom.svg",
+      "sha256": "9190035e33a3e09a",
+      "source": "Iconify logos set (gilbarbara/logos) · zoom-icon",
+      "sourceUrl": "https://github.com/gilbarbara/logos",
+      "licence": "CC0-1.0 (artwork); trademark belongs to its owner",
+      "modifications": "none",
+      "retrievedAt": "2026-11-26",
+      "allowedEffects": [
+        "container-lift",
+        "container-glow",
+        "fade"
+      ]
+    }
+  ]
+}
