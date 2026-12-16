@@ -14,6 +14,8 @@ One engine, two outputs, same look (white, thin draw-on icons, word-by-word blur
 
 **Pick the mode from the request.** "video / reel / teaser / MP4" → video. "presentation / deck / slides / hover / interactive" → deck. "both" → write the deck first, then reuse its `scene` blocks in a storyboard. If the user types `/grapho deck …` or `/grapho video …`, that decides it.
 
+**Explaining tech to non-specialists?** Use the `tech-outreach` skill (`tech-outreach/` in this repo) to make icon-first diagrams, then embed them here as `scene` slides of type `html`.
+
 ## 0. Setup
 The engine is `package.json`, `templates/{player,deck}.html`, `scripts/*.mjs` and `references/protected-brands.json`, shipped in **grapho-skill.zip**. Call the folder that holds them `$LV`.
 - If those files sit beside this SKILL.md, `$LV` is this folder.

@@ -1,0 +1,3 @@
+{ "name": "tech-outreach", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Icon-first explainer diagrams for general audiences",
+  "dependencies": { "@iconify-json/fluent-color": "^1.2.0", "@iconify-json/fluent-emoji-flat": "^1.2.0" } }

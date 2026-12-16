@@ -1,0 +1,34 @@
+{ "id": "agentes", "lang": "es",
+  "title": "Agente de IA con puerta de aprobación humana",
+  "desc": "Le das una tarea a un agente. Usa conectores, puede leer sin pedir permiso, pero borrar, pagar o enviar fuera pasa primero por tu aprobación.",
+  "groups": [
+    { "id": "con", "label": "Conectores", "x": 100, "y": 60, "w": 760, "h": 330, "color": "#f5b52e", "at": 0.5 },
+    { "id": "ro", "label": "Solo lectura · sin permiso", "x": 1060, "y": 60, "w": 780, "h": 330, "color": "#2e9e4f", "at": 0.7 },
+    { "id": "irr", "label": "Irreversible", "x": 1310, "y": 470, "w": 530, "h": 330, "color": "#e23d4f", "at": 1.0 }
+  ],
+  "nodes": [
+    { "id": "you", "icon": "fe:office-worker", "label": "Tú", "sub": "das la tarea", "x": 200, "y": 640, "size": 120, "at": 0 },
+    { "id": "agent", "icon": "fc:bot-sparkle-24", "label": "Agente de IA", "x": 640, "y": 640, "size": 160, "halo": "#e23d4f", "row": ["logo:meta-muse", "logo:openai", "logo:claude"], "rowSize": 48, "at": 0.15 },
+    { "id": "skills", "icon": "fc:puzzle-piece-48", "label": "Skills", "x": 290, "y": 230, "size": 96, "at": 0.55 },
+    { "id": "mcp", "icon": "logo:modelcontextprotocol", "label": "MCP", "x": 480, "y": 230, "size": 96, "at": 0.6 },
+    { "id": "plug", "icon": "fe:electric-plug", "label": "Plugins", "x": 670, "y": 230, "size": 96, "at": 0.65 },
+    { "id": "read", "icon": "fe:eyes", "label": "Leer", "x": 1250, "y": 230, "size": 96, "at": 0.75 },
+    { "id": "sum", "icon": "fc:document-text-48", "label": "Resumir", "x": 1450, "y": 230, "size": 96, "at": 0.8 },
+    { "id": "draft", "icon": "fc:mail-48", "label": "Borradores", "x": 1650, "y": 230, "size": 96, "at": 0.85 },
+    { "id": "gate", "icon": "fe:raised-hand", "label": "Aprobación", "sub": "tú decides", "x": 1080, "y": 640, "size": 120, "ring": "#f28c28", "at": 0.9 },
+    { "id": "del", "icon": "fe:wastebasket", "label": "Borrar", "x": 1420, "y": 650, "size": 90, "at": 1.05 },
+    { "id": "pay", "icon": "fe:money-with-wings", "label": "Pagar", "x": 1580, "y": 650, "size": 90, "at": 1.1 },
+    { "id": "send", "icon": "fc:send-48", "label": "Enviar fuera", "x": 1740, "y": 650, "size": 90, "at": 1.15 }
+  ],
+  "edges": [
+    { "from": "you", "to": "agent", "label": "TAREA", "at": 0.35 },
+    { "from": "agent", "to": "mcp", "fromPoint": [600, 546], "toPoint": [600, 394], "label": "USA", "at": 1.3 },
+    { "from": "agent", "to": "read", "fromPoint": [690, 546], "via": [[690, 450], [1250, 450]], "toPoint": [1250, 394], "label": "SOLO LEE", "color": "#2e9e4f", "at": 1.45 },
+    { "from": "agent", "to": "gate", "label": "QUIERE ACTUAR", "at": 1.6 },
+    { "from": "gate", "to": "del", "toPoint": [1306, 640], "label": "SÍ", "color": "#f28c28", "at": 1.75 }
+  ],
+  "notes": [
+    { "x": 1310, "y": 880, "text": ["Replit, jul 2025: sin esta puerta,", "un agente borró producción."], "at": 2.0 },
+    { "x": 100, "y": 960, "text": ["ClawHub, ene 2026: 341 de 2,857 skills eran maliciosas.", "Instala solo conectores aprobados y con permisos mínimos."], "at": 2.2 }
+  ]
+}

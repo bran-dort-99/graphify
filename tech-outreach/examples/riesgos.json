@@ -1,0 +1,20 @@
+{ "id": "riesgos", "lang": "es",
+  "title": "Mapa de riesgos de la IA en el trabajo",
+  "desc": "Una persona usa un asistente de IA para su trabajo. Cinco riesgos aparecen en cada paso: fuga de datos, respuestas inventadas, instrucciones escondidas, demasiado poder y suplantación.",
+  "nodes": [
+    { "id": "atk", "icon": "fe:ninja", "label": "Atacante", "x": 300, "y": 150, "size": 110, "row": ["fe:performing-arts", "fe:telephone-receiver", "fe:incoming-envelope"], "rowSize": 44, "at": 0.55 },
+    { "id": "you", "icon": "fe:office-worker", "label": "Tú", "sub": "empleado o usuario", "x": 300, "y": 560, "size": 130, "at": 0 },
+    { "id": "ai", "icon": "fc:bot-sparkle-24", "label": "Asistente de IA", "x": 960, "y": 560, "size": 170, "halo": "#e23d4f", "row": ["logo:openai", "logo:claude", "logo:google-gemini", "logo:m365-copilot"], "rowSize": 50, "at": 0.15 },
+    { "id": "work", "icon": "fc:document-text-48", "label": "Tu trabajo", "sub": "documentos, decisiones", "x": 1620, "y": 560, "size": 130, "at": 0.3 },
+    { "id": "ext", "icon": "fc:mail-48", "label": "Correos, PDFs, webs", "sub": "lo que la IA lee", "x": 960, "y": 150, "size": 110, "at": 0.45 },
+    { "id": "act", "icon": "fe:wastebasket", "label": "Acciones", "sub": "borrar, enviar, pagar", "x": 1620, "y": 930, "size": 110, "row": [], "at": 0.6 }
+  ],
+  "edges": [
+    { "from": "you", "to": "ai", "label": "FUGA DE DATOS", "badge": { "n": 1, "color": "#e23d4f" }, "at": 0.9 },
+    { "from": "ai", "to": "work", "label": "RESPUESTAS INVENTADAS", "badge": { "n": 2, "color": "#f28c28" }, "at": 1.2 },
+    { "from": "ext", "to": "ai", "label": "INSTRUCCIONES ESCONDIDAS", "badge": { "n": 3, "color": "#ff7a59" }, "at": 1.5 },
+    { "from": "ai", "to": "act", "sides": ["bottom", "left"], "label": "DEMASIADO PODER", "badge": { "n": 4, "color": "#b8283a" }, "at": 1.8 },
+    { "from": "atk", "to": "you", "label": "SUPLANTACIÓN", "dashed": true, "color": "#e23d4f", "badge": { "n": 5, "color": "#f5b52e" }, "at": 2.1 }
+  ],
+  "notes": [ { "x": 120, "y": 960, "text": ["Cada flecha es un riesgo.", "Los numeramos del 1 al 5."], "at": 2.5 } ]
+}
