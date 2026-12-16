@@ -1,5 +1,5 @@
 {
-  "name": "grapho-skill",
+  "name": "pimp-my-deck-skill",
   "private": true,
   "type": "module",
   "description": "Launch videos and interactive hover decks from JSON: storyboard.json -> video.html -> MP4, deck.json -> deck.html -> PDF",
