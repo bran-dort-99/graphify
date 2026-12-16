@@ -1,14 +1,14 @@
 { "id": "showcase", "lang": "en",
-  "title": "graphify turns one idea into diagrams, decks and videos",
-  "desc": "You describe an idea. graphify turns it into an icon diagram, an interactive deck or a launch video, and svgizer prepares your logos.",
+  "title": "pimp-my-deck turns one idea into diagrams, decks and videos",
+  "desc": "You describe an idea. pimp-my-deck turns it into an icon diagram, an interactive deck or a launch video, and svgizer prepares your logos.",
   "groups": [ { "id": "out", "label": "What you get", "x": 1320, "y": 70, "w": 520, "h": 940, "color": "#5b5fe8", "at": 0.9 } ],
   "nodes": [
     { "id": "you", "icon": "fe:office-worker", "label": "You", "sub": "describe the idea", "x": 240, "y": 500, "size": 170, "at": 0 },
-    { "id": "gf", "icon": "fc:design-ideas-48", "label": "graphify", "sub": "one spec, many outputs", "x": 800, "y": 500, "size": 200, "halo": "#5b5fe8", "at": 0.3 },
+    { "id": "gf", "icon": "fc:design-ideas-48", "label": "pimp-my-deck", "sub": "one spec, many outputs", "x": 800, "y": 500, "size": 200, "halo": "#5b5fe8", "at": 0.3 },
     { "id": "logo", "icon": "fc:image-48", "label": "Your logos", "sub": "cleaned by svgizer", "x": 800, "y": 890, "size": 120, "at": 0.6 },
     { "id": "dia", "icon": "fc:org-48", "label": "Diagrams", "sub": "tech-outreach", "x": 1580, "y": 230, "size": 130, "at": 1.1 },
-    { "id": "deck", "icon": "fc:slide-text-sparkle-48", "label": "Hover decks", "sub": "grapho", "x": 1580, "y": 540, "size": 130, "at": 1.35 },
-    { "id": "vid", "icon": "fc:video-48", "label": "Launch videos", "sub": "grapho", "x": 1580, "y": 830, "size": 130, "at": 1.6 }
+    { "id": "deck", "icon": "fc:slide-text-sparkle-48", "label": "Hover decks", "sub": "pimp-my-deck", "x": 1580, "y": 540, "size": 130, "at": 1.35 },
+    { "id": "vid", "icon": "fc:video-48", "label": "Launch videos", "sub": "pimp-my-deck", "x": 1580, "y": 830, "size": 130, "at": 1.6 }
   ],
   "edges": [
     { "from": "you", "to": "gf", "label": "IDEA", "at": 0.5 },

@@ -1,7 +1,0 @@
-{
-  "name": "grapho-skill",
-  "private": true,
-  "type": "module",
-  "description": "Launch videos and interactive hover decks from JSON: storyboard.json -> video.html -> MP4, deck.json -> deck.html -> PDF",
-  "dependencies": { "lucide-static": "^1.81.0", "@fontsource-variable/inter": "^5.2.0", "@iconify-json/logos": "^1.2.0", "simple-icons": "^16.0.0" }
-}

@@ -1,9 +1,9 @@
 ---
-name: grapho
-description: Grapho creates launch-style product videos (storyboard → browser slideshow → MP4) and interactive web presentations whose elements animate on hover (deck.json → deck.html → PDF), in one clean launch-reel look, with logo gathering and a mandatory internal-use legend. Use for launch videos, teasers, announcement reels, animated/hover decks, web presentations, or "a deck like the video".
+name: pimp-my-deck
+description: Pimp My Deck creates launch-style product videos (storyboard → browser slideshow → MP4) and interactive web presentations whose elements animate on hover (deck.json → deck.html → PDF), in one clean launch-reel look, with logo gathering and a mandatory internal-use legend. Use for launch videos, teasers, announcement reels, animated/hover decks, web presentations, or "a deck like the video".
 ---
 
-# Grapho — launch videos + interactive hover decks
+# Pimp My Deck — launch videos + interactive hover decks
 
 One engine, two outputs, same look (white, thin draw-on icons, word-by-word blur-rise text, soft tinted cards, one accent):
 
@@ -12,15 +12,15 @@ One engine, two outputs, same look (white, thin draw-on icons, word-by-word blur
 | **video** | `storyboard.json` | `build.mjs` → `export.mjs` | `video.html` (timed slideshow) + MP4 |
 | **deck** | `deck.json` | `build-deck.mjs` (→ `deck-pdf.mjs`) | `deck.html`: interactive slides, every element animates in and reacts to hover; optional PDF |
 
-**Pick the mode from the request.** "video / reel / teaser / MP4" → video. "presentation / deck / slides / hover / interactive" → deck. "both" → write the deck first, then reuse its `scene` blocks in a storyboard. If the user types `/grapho deck …` or `/grapho video …`, that decides it.
+**Pick the mode from the request.** "video / reel / teaser / MP4" → video. "presentation / deck / slides / hover / interactive" → deck. "both" → write the deck first, then reuse its `scene` blocks in a storyboard. If the user types `/pimp-my-deck deck …` or `/pimp-my-deck video …`, that decides it.
 
 **Explaining tech to non-specialists?** Use the `tech-outreach` skill (`tech-outreach/` in this repo) to make icon-first diagrams, then embed them here as `scene` slides of type `html`.
 
 ## 0. Setup
-The engine is `package.json`, `templates/{player,deck}.html`, `scripts/*.mjs` and `references/protected-brands.json`, shipped in **grapho-skill.zip**. Call the folder that holds them `$LV`.
+The engine is `package.json`, `templates/{player,deck}.html`, `scripts/*.mjs` and `references/protected-brands.json`, shipped in **pimp-my-deck-skill.zip**. Call the folder that holds them `$LV`.
 - If those files sit beside this SKILL.md, `$LV` is this folder.
-- Otherwise find `grapho-skill.zip` (or the older `launch-video-skill.zip`) in the conversation uploads or the user's connected folders and unzip it to `~/.grapho` (= `$LV`).
-- If it is not found, or the unzipped copy has no `scripts/build-deck.mjs`, ask the user to attach the current `grapho-skill.zip`. Never re-invent the engine from memory.
+- Otherwise find `pimp-my-deck-skill.zip` (or the older `launch-video-skill.zip`) in the conversation uploads or the user's connected folders and unzip it to `~/.pimp-my-deck` (= `$LV`).
+- If it is not found, or the unzipped copy has no `scripts/build-deck.mjs`, ask the user to attach the current `pimp-my-deck-skill.zip`. Never re-invent the engine from memory.
 ```bash
 cd $LV && npm i      # Lucide icons (ISC), Inter (OFL), open-source logo packs (CC0 artwork)
 # Playwright + Chromium are needed for stills/MP4/PDF; ffmpeg for MP4. Install only if missing:

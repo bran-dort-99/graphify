@@ -1,6 +1,6 @@
 ---
 name: svgizer
-description: Convert raster logos or icons (PNG, JPG, WebP) into clean, tightly cropped SVG files with the background removed. Use when the user says svgizer or /svgizer, asks to turn an image or logo into an SVG, or supplies raster logos for a grapho deck or video (which reads assets/logos/<name>.svg).
+description: Convert raster logos or icons (PNG, JPG, WebP) into clean, tightly cropped SVG files with the background removed. Use when the user says svgizer or /svgizer, asks to turn an image or logo into an SVG, or supplies raster logos for a pimp-my-deck deck or video (which reads assets/logos/<name>.svg).
 ---
 
 # svgizer — raster logo → SVG
@@ -39,7 +39,7 @@ Images that already have transparency keep it; only trimming and padding are app
 
 ## Workflow
 1. Look at each input. Note the background colour, whether one file holds several logos, and whether the logo has white parts of its own.
-2. Name outputs in short lowercase (`teams.svg`, `copilot.svg`). For grapho, write them to `assets/logos/` beside `deck.json` or `storyboard.json`, so `"logo:teams"` resolves to `assets/logos/teams.svg`.
+2. Name outputs in short lowercase (`teams.svg`, `copilot.svg`). For pimp-my-deck, write them to `assets/logos/` beside `deck.json` or `storyboard.json`, so `"logo:teams"` resolves to `assets/logos/teams.svg`.
 3. Convert, then check each result on white and on dark. A pale halo means raise `--tol`; missing pale artwork means lower it.
 4. Tell the user which files were made and which options each one needed, so the conversion can be repeated.
 

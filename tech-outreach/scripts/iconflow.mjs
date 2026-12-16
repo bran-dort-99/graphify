@@ -3,10 +3,10 @@
 // Big colour icons with a short label underneath, optional containers, orthogonal arrows,
 // numbered badges, a step-by-step reveal. One JSON spec in, three outputs:
 //   node iconflow.mjs spec.json --html out.html        standalone page (offline, replay + step keys)
-//   node iconflow.mjs spec.json --grapho out.json      {html, uses} for a grapho `scene` of type "html"
+//   node iconflow.mjs spec.json --deck out.json      {html, uses} for a pimp-my-deck `scene` of type "html"
 //   node iconflow.mjs spec.json --check                validate only (overlaps, text size, refs, bounds)
 // Icons: "fc:<name>" Fluent Color (MIT), "fe:<name>" Fluent Emoji Flat (MIT),
-//        "logo:<name>" a brand logo (grapho resolves it; --html looks in --logos <dir>),
+//        "logo:<name>" a brand logo (pimp-my-deck resolves it; --html looks in --logos <dir>),
 //        "file:<path>" any local SVG/PNG/JPG.
 import fs from "node:fs";
 import path from "node:path";
@@ -15,10 +15,10 @@ import { createRequire } from "node:module";
 const SKILL = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(path.join(SKILL, "package.json"));
 const args = process.argv.slice(2);
-const VALUED = new Set(["--html", "--grapho", "--logos"]);
+const VALUED = new Set(["--html", "--deck", "--logos"]);
 const specPath = args.find((a, i) => !a.startsWith("--") && !VALUED.has(args[i - 1]));
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-if (!specPath) { console.error("usage: iconflow.mjs spec.json [--html out.html] [--grapho out.json] [--logos dir] [--check]"); process.exit(2); }
+if (!specPath) { console.error("usage: iconflow.mjs spec.json [--html out.html] [--deck out.json] [--logos dir] [--check]"); process.exit(2); }
 const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
 const specDir = path.dirname(path.resolve(specPath));
 
@@ -120,14 +120,14 @@ for (const [id, n] of nodes) {
 for (const k of ["label", "sub", "edgeLabel", "note"]) if (T[k] < T.minText) problems.push(`theme.${k} ${T[k]}px is below ${T.minText}px`);
 
 // ---------------------------------------------------------------- render
-// --grapho and --html need different logo handling: when both are asked for, render --html in a second pass
-if (opt("--grapho") && opt("--html")) {
+// --deck and --html need different logo handling: when both are asked for, render --html in a second pass
+if (opt("--deck") && opt("--html")) {
   const { execFileSync } = await import("node:child_process");
-  const rest = args.filter((a, i) => a !== "--grapho" && args[i - 1] !== "--grapho");
+  const rest = args.filter((a, i) => a !== "--deck" && args[i - 1] !== "--deck");
   execFileSync(process.execPath, [new URL(import.meta.url).pathname, ...rest], { stdio: "inherit" });
   args.splice(args.indexOf("--html"), 2);
 }
-const MODE = opt("--grapho") ? "grapho" : "html";
+const MODE = opt("--deck") ? "deck" : "html";
 const uses = new Set(); const overlay = [];
 const parts = [];
 let autoAt = 0; const nextAt = (v, step = 0.18) => (v ?? (autoAt += step));
@@ -171,7 +171,7 @@ for (const [id, n] of nodes) {
 function placeRef(ref, x, y, s, at, alt) {
   if (ref.startsWith("logo:")) {
     const name = ref.slice(5); uses.add(ref);
-    if (MODE === "grapho") { overlay.push(`<img data-at="${(+at).toFixed(2)}" data-anim="pop" data-src="${esc(ref)}" alt="${esc(alt || name)}" style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;object-fit:contain">`); return ""; }
+    if (MODE === "deck") { overlay.push(`<img data-at="${(+at).toFixed(2)}" data-anim="pop" data-src="${esc(ref)}" alt="${esc(alt || name)}" style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;object-fit:contain">`); return ""; }
     const f = logoFile(name);
     if (f) return `<image href="${fileDataUri(f)}" x="${x}" y="${y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet"/>`;
     problems.push(`logo ${name}: no file in --logos or assets/logos`);
@@ -223,10 +223,10 @@ const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" 
 if (problems.length) { console.error("CHECK:\n  • " + problems.join("\n  • ")); }
 if (args.includes("--check")) process.exit(problems.length ? 1 : 0);
 
-if (opt("--grapho")) {
+if (opt("--deck")) {
   const html = `<div style="position:absolute;inset:0">${svg}${overlay.join("")}</div>`;
-  fs.writeFileSync(opt("--grapho"), JSON.stringify({ html, uses: [...uses] }));
-  console.log(`wrote ${opt("--grapho")} · ${nodes.size} nodes · ${(spec.edges || []).length} edges · ${uses.size} logos`);
+  fs.writeFileSync(opt("--deck"), JSON.stringify({ html, uses: [...uses] }));
+  console.log(`wrote ${opt("--deck")} · ${nodes.size} nodes · ${(spec.edges || []).length} edges · ${uses.size} logos`);
 }
 if (opt("--html")) {
   const page = `<!DOCTYPE html><html lang="${spec.lang || "es"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
