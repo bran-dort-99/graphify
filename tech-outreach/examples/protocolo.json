@@ -1,0 +1,22 @@
+{ "id": "protocolo", "lang": "es",
+  "title": "Protocolo ante una petición urgente de dinero o datos",
+  "desc": "Si te piden dinero o datos con urgencia: pausa, cuelga y llama tú, verifica la palabra clave. Si confirma, doble aprobación; si no, es fraude y se reporta.",
+  "nodes": [
+    { "id": "msg", "icon": "fe:mobile-phone-with-arrow", "label": "Piden dinero", "sub": "con urgencia", "x": 170, "y": 330, "size": 120, "at": 0 },
+    { "id": "stop", "icon": "fe:stop-sign", "label": "Pausa", "sub": "no actúes en caliente", "x": 520, "y": 330, "size": 120, "at": 0.25 },
+    { "id": "call", "icon": "fe:telephone-receiver", "label": "Cuelga y llama", "sub": "al número conocido", "x": 880, "y": 330, "size": 120, "at": 0.5 },
+    { "id": "key", "icon": "fe:key", "label": "¿Palabra clave?", "sub": "o pregunta personal", "x": 1240, "y": 330, "size": 120, "ring": "#f5b52e", "at": 0.75 },
+    { "id": "ok", "icon": "fe:busts-in-silhouette", "label": "Doble aprobación", "sub": "y luego procede", "x": 1650, "y": 330, "size": 120, "halo": "#2e9e4f", "at": 1.05 },
+    { "id": "fraud", "icon": "fe:cross-mark", "label": "Es fraude", "sub": "no pagues ni compartas", "x": 1240, "y": 760, "size": 120, "halo": "#e23d4f", "labelColor": "#b8283a", "at": 1.3 },
+    { "id": "report", "icon": "fe:police-officer", "label": "Reporta", "sub": "a seguridad o al banco", "x": 760, "y": 760, "size": 120, "at": 1.55 }
+  ],
+  "edges": [
+    { "from": "msg", "to": "stop" }, { "from": "stop", "to": "call" }, { "from": "call", "to": "key" },
+    { "from": "key", "to": "ok", "label": "SÍ", "color": "#2e9e4f" },
+    { "from": "key", "to": "fraud", "label": "NO", "color": "#e23d4f" },
+    { "from": "fraud", "to": "report", "color": "#e23d4f" }
+  ],
+  "notes": [
+    { "x": 120, "y": 980, "text": ["Ferrari, jul 2024: una pregunta que solo el CEO real sabía frenó el fraude.", "Arup, ene 2024: sin este proceso, US$25.6 M en 15 transferencias."], "at": 1.9 }
+  ]
+}
